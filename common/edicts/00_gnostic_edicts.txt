@@ -1,0 +1,42 @@
+# Edict: Garbage Collection
+# A "performance patch" for your society.
+
+country_edict = {
+	name = "edict_gnostic_garbage_collection"
+	modifier = {
+		# While active, the system is unstable
+		planet_stability_add = -10
+		planet_crime_add = 25
+	}
+	
+	potential = {
+		has_origin = origin_gnostic_circuit
+		has_technology = tech_psionic_theory
+	}
+	
+	allow = {
+		custom_tooltip = "edict_gnostic_garbage_collection_req"
+		# Must have unemployed pops to use this efficiently, but we allow it anytime
+		always = yes
+	}
+	
+	# The Cost is bureaucratic, the "Effect" is triggered immediately upon activation
+	# Since Stellaris edicts are usually toggles, we will use an "Activation Effect" approach
+	# via a triggered event, or make it a "Campaign" that runs for 10 years.
+	
+	# To make it "Click to Delete," we usually use a Decision. 
+	# But as an Edict, let's make it a "Mode" where unemployed pops are auto-purged.
+	
+	# Actually, let's make it a "Toggle". While on, unemployed pops vanish monthly.
+	
+	on_activation = {
+		custom_tooltip = "edict_gnostic_garbage_collection_desc"
+		hidden_effect = {
+			country_event = { id = gnostic_maintenance.1 }
+		}
+	}
+	
+	cost = {
+		unity = 500
+	}
+}

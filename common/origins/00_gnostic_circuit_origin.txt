@@ -1,0 +1,42 @@
+origin_gnostic_circuit = {
+	is_origin = yes
+	icon = "gfx/interface/icons/origins/origin_mechanist.dds"
+		playable = yes
+		
+		# Agency Check: Explicitly allowed for Spiritualists.
+		# Now compatible with Machine Intelligences (The "Ghost in the Shell" option).
+		potential = {
+			OR = {
+				is_gestalt = no
+				auth_machine_intelligence = yes
+			}
+		}
+		
+	description = "origin_gnostic_circuit_desc"	
+	modifiers = {
+		# Represents the "Phase Alignment" approach to diplomacy
+		country_trust_growth = 0.25
+		
+		# Agency Check: Offsets the "Soulless Machines" penalty from the Spiritualist faction
+		# effectively silencing the "Omen" treatment.
+		faction_approval_spiritualist_add = 0.25
+	}
+	
+	setup_technology = {
+		tech_robotic_workers
+		tech_droids
+	}
+	
+	on_game_start = {
+		# Spawn the Server-Reliquary on the capital
+		capital_scope = {
+			add_building = building_server_reliquary
+		}
+		
+		# Resources to jumpstart the "Vessels"
+		add_resource = {
+			minerals = 500
+			alloys = 200
+		}
+	}
+}

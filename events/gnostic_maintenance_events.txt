@@ -1,0 +1,106 @@
+namespace = gnostic_maintenance
+
+# Event: Garbage Collection Routine
+# Triggered by Edict Activation
+country_event = {
+	id = gnostic_maintenance.1
+	title = "gnostic_maintenance.1.name"
+	desc = "gnostic_maintenance.1.desc"
+	picture = GFX_evt_cybernetic_implantation
+	
+	is_triggered_only = yes
+
+	option = {
+		name = "gnostic_maintenance.1.a" # "Execute."
+		
+		# Iterate through all planets
+		every_owned_planet = {
+			limit = {
+				count_owned_pop = {
+					limit = { is_unemployed = yes }
+					count > 0
+				}
+			}
+			
+			# The Cost of Trauma
+			owner = {
+				add_resource = { unity = -200 }
+			}
+			
+			# Add the "Corrupted Sector" debuff
+			add_modifier = {
+				modifier = "gnostic_corrupted_sector"
+				days = 3600
+			}
+
+			# The Deletion Loop
+			every_owned_pop = {
+				limit = {
+					is_unemployed = yes
+					is_shackled_robot = no 
+				}
+				kill_pop = yes
+				
+				# The Bailout: Liquidation of Assets
+				owner = {
+					add_resource = {
+						energy = 500
+						zro = 50
+					}
+				}
+			}
+			
+			# The Virus: 33% Chance for Ghost Data to fight back
+			random_events = {
+				33 = {
+					# Spawn Glitch Entity
+					create_army = {
+						name = "gnostic_glitch_entity"
+						owner = owner
+						type = "psionic_army" # Placeholder type
+						species = owner_main_species
+					}
+					# Flavor: The army is hostile (rebel)
+					# Note: create_rebel_army is cleaner for hostility
+					create_rebel_army = {
+						name = "gnostic_glitch_revolt"
+						type = "psionic_army"
+					}
+				}
+				33 = {
+					# The Virus Branch
+					random_events = {
+						# 90% Standard Depression
+						90 = {
+							add_modifier = {
+								modifier = "gnostic_logic_plague"
+								days = 1800
+							}
+						}
+						# 10% The Null Hypothesis (Become The Nemesis)
+						10 = {
+							country_event = { id = gnostic_maintenance.3 }
+						}
+					}
+				}
+				33 = 0 # 33% chance it just hurts quietly
+			}
+		}
+	}
+}
+
+# Event: The Zero-Day Crash (For the Glitch Trait)
+country_event = {
+	id = gnostic_maintenance.2
+	title = "gnostic_maintenance.2.name" # "Segmentation Fault"
+	desc = "gnostic_maintenance.2.desc"
+	picture = GFX_evt_system_failure
+	location = root # Scoped to the leader/fleet
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = "gnostic_maintenance.2.a" # "Process Terminated."
+		kill_leader = { type = general } # Fallback, actual kill depends on scope
+	}
+}

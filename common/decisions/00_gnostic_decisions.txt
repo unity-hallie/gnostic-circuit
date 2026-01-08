@@ -1,0 +1,50 @@
+# Decisions for the Gnostic Circuit
+
+# The Redemption: Fixing the "Corrupted Sector"
+decision_gnostic_lazarus_compilation = {
+	icon = "decision_distribute_luxury_goods" # Placeholder
+	
+	potential = {
+		has_origin = origin_gnostic_circuit
+		has_building = building_gnostic_resurrection_creche
+	}
+	
+	allow = {
+		# Can only use this if there is something to fix
+		OR = {
+			has_modifier = gnostic_corrupted_sector
+			has_modifier = gnostic_logic_plague
+		}
+		custom_tooltip = decision_gnostic_lazarus_compilation_req
+	}
+	
+	effect = {
+		# Cost
+		owner = {
+			add_resource = {
+				zro = -500
+			}
+		}
+		
+		# The Cure
+		remove_modifier = gnostic_corrupted_sector
+		remove_modifier = gnostic_logic_plague
+		
+		# The Resurrection
+		create_pop = {
+			species = owner_main_species # Attempts to pick main species (if robot) or robots if main is bio.
+			# To be safe and ensure it's a robot:
+			# We'll just use the standard assembly logic or "machinizing" effect.
+			# For simplicity, we just create a pop. If you are bio ascension, it's a clone. If robot, it's a bot.
+		}
+		
+		# Flavor Text
+		owner = {
+			country_event = { id = gnostic_redemption.1 }
+		}
+	}
+	
+	ai_weight = {
+		weight = 100 # AI should definitely fix its trauma
+	}
+}

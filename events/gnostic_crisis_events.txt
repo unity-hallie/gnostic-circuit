@@ -1,0 +1,129 @@
+namespace = gnostic_crisis
+
+# Trigger: Mid-Game "Stack Overflow"
+# Fires if you have the upgraded Sanctum and high Zro income
+country_event = {
+	id = gnostic_crisis.1
+	title = "gnostic_crisis.1.name"
+	desc = "gnostic_crisis.1.desc"
+	picture = GFX_evt_sentient_ai
+	show_sound = event_alarm_red
+	
+	trigger = {
+		has_origin = origin_gnostic_circuit
+		has_technology = tech_psionic_theory
+		years_passed > 50 
+		NOT = { has_country_flag = gnostic_schism_resolved }
+	}
+	
+	mean_time_to_happen = {
+		years = 50
+	}
+
+	immediate = {
+		set_country_flag = gnostic_schism_resolved
+	}
+
+	# Path 1: The Formatting (Purge/Stability)
+	option = {
+		name = "gnostic_crisis.1.a"
+		custom_tooltip = "gnostic_crisis.1.a.tooltip"
+		
+		# Modifiers
+		add_modifier = {
+			modifier = "gnostic_rigid_formatting"
+			days = 3600
+		}
+		
+		# Costs
+		add_resource = {
+			unity = -500
+		}
+	}
+
+	# Path 2: The Fork (Release Vassal)
+	# Only if you have at least 2 planets so you don't game-over
+	option = {
+		name = "gnostic_crisis.1.b"
+		trigger = {
+			num_owned_planets > 1
+		}
+		
+		# Select a non-capital planet to release
+		random_owned_planet = {
+			limit = {
+				is_capital = no
+			}
+			# Create a new country from this planet
+			create_vassal = {
+				subject_type = tributary
+				target = owner
+			}
+			# Flavor: Give them a bonus
+			owner = {
+				add_resource = { unity = 1000 }
+			}
+		}
+	}
+
+	# Path 3: The Merge (Risky Integration)
+	option = {
+		name = "gnostic_crisis.1.c"
+		custom_tooltip = "gnostic_crisis.1.c.tooltip"
+		
+		enable_special_project = {
+			name = gnostic_project_debug_schism
+			location = capital_scope
+			owner = root
+		}
+	}
+}
+
+# The Merge Outcome
+country_event = {
+	id = gnostic_crisis.2
+	title = "gnostic_crisis.2.name"
+	desc = "gnostic_crisis.2.desc"
+	picture = GFX_evt_shroud
+	
+	is_triggered_only = yes
+	
+	# Success (50% Chance)
+	option = {
+		name = "gnostic_crisis.2.a"
+		trigger = {
+			random = { chance = 50 }
+		}
+		add_resource = {
+			unity = 2000
+			zro = 500
+		}
+		add_modifier = {
+			modifier = "gnostic_integrated_wisdom"
+			days = -1
+		}
+	}
+	
+	# Failure (50% Chance) - Planet Lost
+	option = {
+		name = "gnostic_crisis.2.b"
+		trigger = {
+			NOT = { random = { chance = 50 } }
+		}
+		
+		# Find a planet to nuke (not capital)
+		random_owned_planet = {
+			limit = {
+				is_capital = no
+			}
+			# Nuke it
+			change_pc = pc_shrouded
+			kill_pop = { amount = 100 } # Kill everyone
+		}
+		
+		# Consolation Prize
+		add_resource = {
+			zro = 2000
+		}
+	}
+}

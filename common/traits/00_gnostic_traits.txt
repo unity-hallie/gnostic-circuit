@@ -1,0 +1,18 @@
+trait_robot_runescribed = {
+	cost = 1
+	allowed_archetypes = { MACHINE ROBOT MECHANICAL }
+	
+	modifier = {
+		# The robot itself is a holy object
+		planet_spiritualist_ethics_attraction_mult = 0.25
+		# It generates faith by functioning
+		planet_jobs_unity_produces_mult = 0.10
+	}
+	
+	# Only available to our special boys
+	potential = {
+		from = { has_origin = origin_gnostic_circuit }
+	}
+	
+	icon = "gfx/interface/icons/traits/trait_robot_domestic_protocols.dds" # Placeholder
+}

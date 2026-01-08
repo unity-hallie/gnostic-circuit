@@ -1,0 +1,14 @@
+gnostic_project_debug_schism = {
+	key = "gnostic_project_debug_schism"
+	cost = 2000
+	tech_department = society
+	icon = "gfx/interface/icons/situation_log/situation_log_quest.dds"
+	
+	event_scope = country
+	
+	on_success = {
+		country_event = { id = gnostic_crisis.2 }
+	}
+	
+	days_to_research = 180
+}

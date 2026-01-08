@@ -1,0 +1,67 @@
+bombardment_gnostic_decompilation = {
+	icon_frame = 2 # Looks like Selective/Indiscriminate
+	
+	trigger = {
+		has_origin = origin_gnostic_circuit
+		has_technology = tech_psionic_theory
+	}
+	
+	stop_when_surrender = no
+	
+	# High damage to armies and pops
+	planet_damage = 1.5
+	army_damage = 1.0
+	
+	# Kill pops faster than normal
+	kill_pop_chance = {
+		base = 0.3 # 30% chance per day/tick
+	}
+	
+	# The Harvest: When a pop dies, we get paid
+	on_pop_killed = {
+		owner = {
+			add_resource = {
+				zro = 50
+				unity = 100
+			}
+		}
+	}
+	
+	ai_weight = {
+		weight = 100
+		modifier = {
+			factor = 0
+			owner = { is_pacifist = yes }
+		}
+	}
+}
+
+bombardment_gnostic_restore = {
+	icon_frame = 3 # Looks like Raiding
+	
+	trigger = {
+		has_technology = tech_gnostic_defrag
+	}
+	
+	stop_when_surrender = no
+	
+	planet_damage = 0.5
+	army_damage = 2.0 # High damage to "glitch" armies
+	
+	# Abduction Logic (Steal Pops)
+	kill_pop_chance = {
+		base = 0 # Don't kill
+	}
+	# Standard Raiding stance scaling
+	raid_pop_chance = { 
+		base = 0.5 
+	}
+	
+	ai_weight = {
+		weight = 200
+		modifier = {
+			factor = 0
+			owner = { is_pacifist = yes } # Pacifists still won't raid, usually
+		}
+	}
+}

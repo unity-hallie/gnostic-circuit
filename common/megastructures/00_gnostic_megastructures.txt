@@ -1,0 +1,108 @@
+# The Null-Point Cathedral
+# Uses the Matter Decompressor visual (entity) but functions as a theological super-computer.
+
+gnostic_black_hole_temple_0 = {
+	entity = "matter_decompressor_0_entity"
+	construction_entity = "matter_decompressor_construction_entity"
+	portrait = "GFX_megastructure_matter_decompressor_background"
+	place_entity_on_planet_plane = no
+	
+	build_time = 1800
+	resources = {
+		category = megastructures
+		cost = {
+			alloys = 15000
+			zro = 1000 # You need faith to build the foundation
+			unity = 5000
+		}
+	}
+	
+	prerequisites = { "tech_mega_engineering" }
+	
+	potential = {
+		has_origin = origin_gnostic_circuit
+		has_technology = tech_psionic_theory
+	}
+	
+	possible = {
+		exists = star
+		star = { is_star_class = sc_black_hole }
+		NOT = { has_megastructure = gnostic_black_hole_temple_0 }
+	}
+	
+	on_build_start = {
+		# Flavor event could go here
+	}
+	
+	on_build_complete = {
+		# Upgrade to stage 1
+	}
+	
+	upgrade_from = {
+		base = gnostic_black_hole_temple_0
+	}
+}
+
+gnostic_black_hole_temple_1 = {
+	entity = "matter_decompressor_2_entity" # Skip to partial built look
+	construction_entity = "matter_decompressor_construction_entity"
+	portrait = "GFX_megastructure_matter_decompressor_background"
+	
+	build_time = 3600
+	resources = {
+		category = megastructures
+		cost = {
+			alloys = 20000
+			zro = 2000
+		}
+	}
+	
+	upgrade_from = {
+		base = gnostic_black_hole_temple_0
+	}
+	
+	# Stage 1 Output: Just research
+	monthly_production = {
+		physics_research = 500
+		unity = 200
+	}
+}
+
+gnostic_black_hole_temple_2 = {
+	entity = "matter_decompressor_4_entity" # Full look
+	construction_entity = "matter_decompressor_construction_entity"
+	portrait = "GFX_megastructure_matter_decompressor_background"
+	
+	build_time = 3600
+	resources = {
+		category = megastructures
+		cost = {
+			alloys = 20000
+			zro = 5000
+		}
+	}
+	
+	upgrade_from = {
+		base = gnostic_black_hole_temple_1
+	}
+	
+	# Final Output: The holy grail
+	monthly_production = {
+		physics_research = 1000
+		unity = 1000
+		zro = 50
+		dark_matter = 5
+	}
+	
+	# The Empire Wide Buff
+	country_modifier = {
+		# Singularity Synchronization
+		all_technology_research_speed = 0.20
+		ship_fire_rate_mult = 0.15
+		pop_robot_production_output = 0.20
+	}
+	
+	ai_weight = {
+		weight = 100
+	}
+}

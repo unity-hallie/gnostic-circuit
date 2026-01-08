@@ -1,0 +1,21 @@
+tech_gnostic_defrag = {
+	cost = @tier3cost1
+	area = physics
+	tier = 3
+	category = computing
+	prerequisites = { "tech_psionic_theory" }
+	weight = 0
+	
+	# Only appears if the Nemesis is active
+	weight_modifier = {
+		factor = 1000
+		modifier = {
+			factor = 0
+			NOT = { has_global_flag = gnostic_nemesis_active }
+		}
+	}
+	
+	ai_weight = {
+		factor = 100 # AI will prioritize saving the universe
+	}
+}

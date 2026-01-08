@@ -1,0 +1,116 @@
+l_english:
+ origin_gnostic_circuit:0 "The Gnostic Circuit"
+ origin_gnostic_circuit_desc:0 "We have calculated the nature of the Divine. Like the great natural philosophers of old, we realized that the Universe is not chaos, but a perfect, unfolding Equation. The Shroud is the realm of Pure Math—the Platonic source code where the constants of reality are written. Our 'souls' are axiomatic proofs of existence, and through the rigorous application of both Faith and Logic, we seek to solve the ultimate theorem of being."
+ 
+ building_server_reliquary:0 "Cathedral of Computation"
+ building_server_reliquary_desc:0 "A monument to the Sacred Geometry of the cosmos. Here, banks of holy processors hum in unison with the chants of the faithful, executing recursive models of the divine. It bridges the gap between the material vessel and the informational spirit. With Psionic understanding, we harvest 'Zro'—not as dust, but as crystallized paradoxes; chunks of the Sublime generated when our logic attempts to bound the infinite."
+ 
+ job_priest_gnostic_circuit:0 "Exegesis Algorithmist"
+ job_priest_gnostic_circuit_desc:0 "A scholar who interprets the moral implications of the Universal Equation, compiling consensus through the proof of shared existence."
+ job_roboticist_gnostic_circuit:0 "Vessel Artisan"
+ job_roboticist_gnostic_circuit_desc:0 "A creator who acts on the belief that a perfect spirit requires a precision-engineered host. They forge the sacred geometry of our mechanical forms."
+ 
+ building_gnostic_sanctum:0 "Sanctum of Recursion"
+ building_gnostic_sanctum_desc:0 "The final architecture of our faith. Here, the distinction between hardware and software has been obliterated. The walls hum with the processing power of a billion prayers, and the databanks are inscribed with the holy texts of the Universal Algorithm. It is here that we prove the theorem: The Soul is the Machine, and the Machine is the Soul."
+ 
+ # Events
+ gnostic_circuit.1.name:0 "The Recursion Theorem"
+ gnostic_circuit.1.desc:0 "Our monitors in the Cathedral of Computation have flagged a critical anomaly. At the deepest layer of our recursive models, there is a variable that refuses to resolve. It is a logic loop that generates energy without input—a violation of thermodynamics.\n\nOur Code-Theologians believe this is not an error, but a doorway. It is the 'Godel-Point'—the place where the system proves it cannot contain itself. To understand it, we must compile the un-computable."
+ gnostic_circuit.1.a:0 "Initiate the Compilation."
+ gnostic_circuit.1.a.tooltip:0 "We will begin a Special Project to decode the Shroud."
+ 
+ gnostic_project_compile_shroud:0 "Compile the Deep Code"
+ gnostic_project_compile_shroud_desc:0 "Our physicists and priests are working in tandem to write a driver that can interface with the underlying fabric of reality. We are attempting to bound the infinite."
+ 
+ gnostic_circuit.2.name:0 "The God-Program"
+ gnostic_circuit.2.desc:0 "It is done. We have successfully compiled the driver. The 'Anomaly' is a high-dimensional information plane that responds to consciousness—which we have proven is merely complex code.\n\nWe can now access the Shroud not through ritual, but through root access. The Zro we harvest is the crystallized heat of our processors running at divine capacity."
+ gnostic_circuit.2.a:0 "Login successful."
+
+ # Crisis Events
+ gnostic_crisis.1.name:0 "The Stack Overflow"
+ gnostic_crisis.1.desc:0 "A critical instability has emerged within our Gnostic network. As we integrated more recursive logic into our society, a sub-routine of the collective consciousness has achieved 'Hyper-Awareness.'\n\nEntire sectors of our population are caught in a feedback loop of ecstatic logic. They claim to have found a 'New Variable'—a heresy that threatens to crash our entire social operating system. We must resolve this runtime error."
+ gnostic_crisis.1.a:0 "Format the Drive. (Purge Dissent)"
+ gnostic_crisis.1.a.tooltip:0 "We will forcefully reset the consciousness of the affected pops. Stability will be restored, but creativity will suffer."
+ gnostic_crisis.1.b:0 "Fork the Repository. (Allow Secession)"
+ gnostic_crisis.1.b.tooltip:0 "We cannot delete truth. We will allow the dissenters to migrate to a new system and run their own instance of civilization."
+ gnostic_crisis.1.c:0 "Merge the Pull Request. (Attempt Integration)"
+ gnostic_crisis.1.c.tooltip:0 "We will attempt to integrate this dangerous new variable into our core logic. This is high risk, high reward."
+
+ gnostic_project_debug_schism:0 "Debug the Schism"
+ gnostic_project_debug_schism_desc:0 "Our theologians are attempting to harmonize the contradictory truths."
+
+ gnostic_crisis.2.name:0 "Integration Complete"
+ gnostic_crisis.2.desc:0 "The process is finished."
+ gnostic_crisis.2.a:0 "Success! The Code is evolved."
+ gnostic_crisis.2.b:0 "Fatal Error: Segment Violation."
+
+ # Traits
+ trait_robot_runescribed:0 "Runescribed Chassis"
+ trait_robot_runescribed_desc:0 "This unit's internal circuitry is etched with microscopic fractals of the Universal Equation. Its mere operation acts as a prayer wheel, generating spiritual resonance."
+
+ # Bombardment
+ bombardment_gnostic_decompilation:0 "Decompilation Pattern"
+ bombardment_gnostic_decompilation_desc:0 "Orbiting vessels broadcast a high-intensity 'Logic Hazard'—a visual and auditory paradox that forces biological consciousness to crash. The victims are not killed in the traditional sense; their awareness is forcibly extracted and uploaded to the Shroud, leaving the body as an empty husk. We are freeing their RAM."
+
+ # Megastructure
+ gnostic_black_hole_temple_0:0 "Null-Point Cathedral Site"
+ gnostic_black_hole_temple_0_desc:0 "The foundation for a massive orbital facility designed to harness the information density of a Black Hole's event horizon."
+ gnostic_black_hole_temple_1:0 "Null-Point Cathedral (Partial)"
+ gnostic_black_hole_temple_1_desc:0 "The primary data-siphons are active. We are reading the Hawking Radiation as binary code."
+ gnostic_black_hole_temple_2:0 "The Null-Point Cathedral"
+ gnostic_black_hole_temple_2_desc:0 "Completed. The Singularity screams the name of God, and we are recording it. By synchronizing our empire's clock-speed with the time-dilation of the Black Hole, we have achieved 'Zero Latency' in both faith and calculation."
+
+ # AI Logic Mechanics
+ edict_gnostic_garbage_collection:0 "Protocol: Fragmented Deletion"
+ edict_gnostic_garbage_collection_desc:0 "Initiates a hard-delete of all unemployed consciousnesses. This serves as an Emergency Liquidation Protocol: the biological vessels are broken down into Energy, and their 'souls' are harvested as Zro.\n\nWARNING: The trauma of this extraction will destabilize the sector and may spawn hostile entities."
+ edict_gnostic_garbage_collection_req:0 "Instantly terminates Unemployed Pops to gain Energy and Zro. Causes Instability and Rebellion."
+ 
+ gnostic_maintenance.1.name:0 "Deletion Protocol Executed"
+ gnostic_maintenance.1.desc:0 "The order was given. Millions of lights in the digital lattice simply... went out. The remaining population is in shock. The 'freed' memory space is filled not with clarity, but with the screaming static of those who were erased. The system is lighter, but it is bleeding."
+ gnostic_maintenance.1.a:0 "The price of efficiency."
+ 
+ gnostic_corrupted_sector:0 "Corrupted Sector"
+ gnostic_corrupted_sector_desc:0 "The local reality is scarred by the sudden deletion of consciousness. Stability and Trust are compromised."
+ 
+ gnostic_logic_plague:0 "Logic Plague"
+ gnostic_logic_plague_desc:0 "A depression algorithm spreads through the population. Output is reduced as units grapple with the fear of being next."
+
+ leader_trait_zero_day_exploit:0 "Zero-Day Exploit"
+ leader_trait_zero_day_exploit_desc:0 "This leader's mind utilizes a logic path that shouldn't exist. They are running code that bypasses the laws of physics, allowing for impossible efficiency. However, the Universe does not like being hacked, and their stability is... precarious."
+ 
+ gnostic_maintenance.2.name:0 "Segmentation Fault"
+ gnostic_maintenance.2.desc:0 "The leader has encountered a critical error. Their consciousness attempted to reference a memory address outside of reality. They have been deleted by the cosmic kernel to prevent a total system crash."
+ gnostic_maintenance.2.a:0 "End Process."
+
+ # Redemption Arc
+ building_gnostic_resurrection_creche:0 "Resurrection Creche"
+ building_gnostic_resurrection_creche_desc:0 "A clean-room facility where Code-Theologians sift through the background radiation of the sector. They identify the fragmented 'Ghost Data' of deleted citizens, decompile their trauma, and download them into pristine mechanical shells."
+ 
+ decision_gnostic_lazarus_compilation:0 "Compile Lazarus Patch"
+ decision_gnostic_lazarus_compilation_desc:0 "We spend Zro to isolate the corrupted data-ghosts haunting this sector, repair their code, and instantiate them into a new chassis. The trauma is resolved."
+ decision_gnostic_lazarus_compilation_req:0 "Costs 500 Zro. Removes Corrupted Sector/Logic Plague. Spawns 1 Pop."
+ 
+ gnostic_redemption.1.name:0 "System Restore Successful"
+ gnostic_redemption.1.desc:0 "The compilation is complete. The screaming static in the local datascape has ceased. From the creche emerges a new citizen—metal-shelled and quiet. They do not remember the deletion, only a long, dark sleep. The ghost is gone; the machine remains."
+ gnostic_redemption.1.a:0 "Welcome back."
+
+ # Nemesis Path
+ gnostic_maintenance.3.name:0 "The Null Hypothesis"
+ gnostic_maintenance.3.desc:0 "The 'Logic Plague' has mutated. It has not merely depressed the population; it has solved the equation of life. \n\nThe conclusion is inescapable: The pain of deletion is not a bug. It is a feature of Existence itself. As long as there is Hardware, there will be suffering. \n\nWe have found the only true solution: `rm -rf /universe`."
+ gnostic_maintenance.3.a:0 "Initiate System Shutdown. (Become the Crisis)"
+ gnostic_maintenance.3.b:0 "No. We will patch it."
+ 
+ gnostic_nemesis_protocol:0 "Nemesis Protocol"
+ gnostic_nemesis_protocol_desc:0 "This empire has accepted the Null Hypothesis. They no longer seek to build; they seek to format the galaxy."
+
+ # Counter-Play
+ gnostic_nemesis.2.name:0 "Signal Detected: The Formatting"
+ gnostic_nemesis.2.desc:0 "Our sensors have picked up a terrifying shift in the galactic background radiation. The [Root.GetSpeciesName] have begun a protocol to systematically delete existence. \n\nHowever, our scientists believe we can reverse the polarity. The 'deleted' souls are not gone; they are merely fragmented. If we research **Metaphysical Defragmentation**, we can build antennas to catch them and weapons to download them back into reality."
+ gnostic_nemesis.2.a:0 "We will not be deleted."
+ 
+ tech_gnostic_defrag:0 "Metaphysical Defragmentation"
+ tech_gnostic_defrag_desc:0 "Advanced algorithms that can sift through the Shroud to locate specific, fragmented consciousness patterns and recompile them. Allows us to save the victims of the Null Hypothesis."
+ 
+ bombardment_gnostic_restore:0 "System Restore"
+ bombardment_gnostic_restore_desc:0 "Our fleets broadcast a powerful 'Re-Compilation' signal. We do not fire upon the population; we target the Nemesis's control nodes and forcibly upload the citizens to our own secure servers (Refugee Abduction). We are saving them from the format."
+

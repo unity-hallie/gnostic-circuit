@@ -1,0 +1,204 @@
+building_server_reliquary = {
+	base_buildtime = 360
+	base_cap_amount = 1
+	category = government
+	
+	can_build = yes
+	empire_unique = yes
+	
+	resources = {
+		category = planet_buildings
+		cost = {
+			minerals = 400
+			alloys = 50
+		}
+		upkeep = {
+			energy = 2
+		}
+	}
+	
+	# Function: Adaptive Job Allocation
+	# For Individuals: Priests (Unity) + Roboticists (Assembly)
+	triggered_planet_modifier = {
+		potential = {
+			owner = { is_gestalt = no }
+		}
+		modifier = {
+			job_priest_add = 2
+			job_roboticist_add = 1
+		}
+	}
+
+	# For Machines: Coordinators (Unity) + Replicators (Assembly)
+	triggered_planet_modifier = {
+		potential = {
+			owner = { is_gestalt = yes }
+		}
+		modifier = {
+			job_coordinator_add = 2
+			job_replicator_add = 1
+		}
+	}
+	
+	# The Shroud Link: If we know the Shroud exists, the servers begin to resonate
+	triggered_planet_modifier = {
+		potential = {
+			owner = { has_technology = tech_psionic_theory }
+		}
+		modifier = {
+			planet_monthly_zro_add = 0.25
+		}
+	}
+	
+	# The Twist: Increases Trust Growth with other empires
+	country_modifier = {
+		country_trust_growth = 0.10
+	}
+	
+	# Narrative flavor: This building validates the "machine soul"
+	planet_modifier = {
+		planet_amenities_add = 5
+	}
+	
+	upgrades = {
+		building_gnostic_sanctum
+	}
+	
+	ai_weight = {
+		weight = 100
+	}
+}
+
+building_gnostic_sanctum = {
+	base_buildtime = 600
+	base_cap_amount = 1
+	category = government
+	
+	can_build = yes
+	empire_unique = yes
+	
+	prerequisites = {
+		"tech_autocurating_vault"
+	}
+	
+	resources = {
+		category = planet_buildings
+		cost = {
+			minerals = 800
+			rare_crystals = 50
+			alloys = 100
+		}
+		upkeep = {
+			energy = 5
+			rare_crystals = 1
+		}
+	}
+	
+	# Upgraded Function: Adaptive Job Allocation
+	# Double the throughput of the base building
+	triggered_planet_modifier = {
+		potential = {
+			owner = { is_gestalt = no }
+		}
+		modifier = {
+			job_priest_add = 4
+			job_roboticist_add = 2
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner = { is_gestalt = yes }
+		}
+		modifier = {
+			job_coordinator_add = 4
+			job_replicator_add = 2
+		}
+	}
+	
+	# Mid-Game Synergy: The Convergence
+	# "The Spiritualists do the Science..."
+	triggered_planet_modifier = {
+		potential = {
+			owner = { has_ascension_perk = ap_mind_over_matter }
+		}
+		modifier = {
+			job_priest_physics_research_add = 2
+		}
+	}
+	
+	# "...and the Robots provide the Soul."
+	triggered_planet_modifier = {
+		potential = {
+			OR = { 
+				owner = { has_ascension_perk = ap_the_flesh_is_weak }
+				owner = { has_ascension_perk = ap_synthetic_evolution }
+			}
+		}
+		modifier = {
+			job_roboticist_unity_add = 3
+		}
+	}
+
+	# The Shroud Link (Retained and Upgraded)
+	triggered_planet_modifier = {
+		potential = {
+			owner = { has_technology = tech_psionic_theory }
+		}
+		modifier = {
+			planet_monthly_zro_add = 0.50
+		}
+	}
+	
+	planet_modifier = {
+		planet_amenities_add = 10
+		country_trust_growth = 0.15
+	}
+	
+	ai_weight = {
+		weight = 200
+	}
+}
+
+building_gnostic_resurrection_creche = {
+	base_buildtime = 480
+	category = manufacturing
+	
+	can_build = yes
+	
+	prerequisites = {
+		"tech_psionic_theory"
+	}
+	
+	# Unlock logic: Origin OR The Counter-Tech
+	potential = {
+		OR = {
+			has_origin = origin_gnostic_circuit
+			has_technology = tech_gnostic_defrag
+		}
+	}
+	
+	resources = {
+		category = planet_buildings
+		cost = {
+			minerals = 500
+			rare_crystals = 50
+		}
+		upkeep = {
+			energy = 5
+			zro = 2 # High spiritual cost
+		}
+	}
+	
+	# Function: Rebuilding the Dead
+	job_roboticist_add = 3
+	
+	# Massive boost to assembly because we are downloading, not just building
+	planet_modifier = {
+		planet_pop_assembly_mult = 0.25
+	}
+	
+	ai_weight = {
+		weight = 50
+	}
+}

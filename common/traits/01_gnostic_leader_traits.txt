@@ -1,0 +1,28 @@
+# The Glitch Trait
+leader_trait_zero_day_exploit = {
+	cost = 4
+	modification = no # You cannot learn this, you are born broken/perfect
+	icon = "gfx/interface/icons/traits/leader_trait_spark_of_genius.dds" # Placeholder
+	
+	modifier = {
+		# The Overclock
+		ship_fire_rate_mult = 0.25
+		ship_evasion_mult = 0.20
+		all_technology_research_speed = 0.50
+		ship_upkeep_mult = -0.50
+	}
+	
+	# The Curse: Every year, roll the dice
+	on_year_pulse = {
+		random_events = {
+			90 = 0 # 90% chance nothing happens
+			10 = { # 10% chance to crash
+				country_event = { id = gnostic_maintenance.2 } 
+			}
+		}
+	}
+	
+	ai_weight = {
+		weight = 0 # AI shouldn't use this instability
+	}
+}

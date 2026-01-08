@@ -1,0 +1,17 @@
+namespace = gnostic_redemption
+
+# Event: The Resurrection Confirmed
+country_event = {
+	id = gnostic_redemption.1
+	title = "gnostic_redemption.1.name"
+	desc = "gnostic_redemption.1.desc"
+	picture = GFX_evt_robot_assembly
+	location = from # The planet where decision was taken
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = "gnostic_redemption.1.a" # "Welcome back."
+		# No extra effect, just flavor
+	}
+}

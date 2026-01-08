@@ -1,0 +1,9 @@
+# Stellaris
+*.log
+*.error
+.DS_Store
+thumbs.db
+temp/
+workshop/
+# VSCode
+.vscode/

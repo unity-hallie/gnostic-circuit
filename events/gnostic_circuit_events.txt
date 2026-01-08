@@ -1,0 +1,65 @@
+namespace = gnostic_circuit
+
+# Event 1: The Zero-Point Glitch
+# Triggered via on_five_year_pulse (approx year 2210+)
+country_event = {
+	id = gnostic_circuit.1
+	title = "gnostic_circuit.1.name"
+	desc = "gnostic_circuit.1.desc"
+	picture = GFX_evt_alien_nature
+	show_sound = event_scanner
+	location = capital_scope
+
+	trigger = {
+		has_origin = origin_gnostic_circuit
+		NOT = { has_technology = tech_psionic_theory }
+		years_passed > 10
+		NOT = { has_country_flag = gnostic_shroud_investigation }
+	}
+
+	immediate = {
+		set_country_flag = gnostic_shroud_investigation
+	}
+
+	option = {
+		name = "gnostic_circuit.1.a"
+		custom_tooltip = "gnostic_circuit.1.a.tooltip"
+		enable_special_project = {
+			name = gnostic_project_compile_shroud
+			location = capital_scope
+			owner = root
+		}
+	}
+}
+
+# Event 2: The Compilation Complete
+# Triggered by finishing the special project
+country_event = {
+	id = gnostic_circuit.2
+	title = "gnostic_circuit.2.name"
+	desc = "gnostic_circuit.2.desc"
+	picture = GFX_evt_psionics
+	show_sound = interface_research_complete
+	
+	is_triggered_only = yes
+
+	option = {
+		name = "gnostic_circuit.2.a"
+		
+		# The Reward: Direct access to the tech, bypassing ethics restrictions
+		give_technology = { tech = tech_psionic_theory message = yes }
+		
+		# Flavor: A small cache of Zro to start the addiction
+		add_resource = {
+			zro = 50
+		}
+		
+		hidden_effect = {
+			# Add a permanent modifier proving we bridged the gap
+			add_modifier = {
+				modifier = "gnostic_shroud_connection"
+				days = -1
+			}
+		}
+	}
+}

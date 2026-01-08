@@ -1,0 +1,19 @@
+gnostic_project_compile_shroud = {
+	key = "gnostic_project_compile_shroud"
+	cost = 1000
+	tech_department = physics
+	icon = "gfx/interface/icons/technologies/tech_psionic_theory.dds" # Reusing the tech icon
+	
+	event_scope = country
+	
+	on_success = {
+		country_event = { id = gnostic_circuit.2 }
+	}
+	
+	# Project scales with empire size slightly, but remains accessible
+	days_to_research = 360
+	
+	ai_weight = {
+		weight = 100
+	}
+}

@@ -1,0 +1,6 @@
+on_five_year_pulse = {
+	events = {
+		gnostic_circuit.1
+		gnostic_crisis.1
+	}
+}

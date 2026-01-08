@@ -1,0 +1,68 @@
+# Event: The Null Hypothesis (Nemesis Trigger)
+country_event = {
+	id = gnostic_maintenance.3
+	title = "gnostic_maintenance.3.name"
+	desc = "gnostic_maintenance.3.desc"
+	picture = GFX_evt_exploding_planet # Intense visual
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = "gnostic_maintenance.3.a" # "Shut it all down."
+		
+		# Global Flag: The Nemesis is here
+		set_global_flag = gnostic_nemesis_active
+		
+		# Notify the Galaxy
+		every_country = {
+			limit = {
+				is_ai = no
+				NOT = { is_same_value = root }
+			}
+			country_event = { id = gnostic_nemesis.2 }
+		}
+		
+		# The Modifier: You are now a villain
+		add_modifier = {
+			modifier = "gnostic_nemesis_protocol"
+			days = -1
+		}
+		
+		# Resources to help you Become The Crisis
+		add_resource = {
+			unity = 5000
+			dark_matter = 500
+		}
+		
+		# If they have the Nemesis DLC and the perk, give them Menace
+		if = {
+			limit = { has_ascension_perk = ap_become_the_crisis }
+			add_resource = { menace = 1000 }
+		}
+	}
+	
+	option = {
+		name = "gnostic_maintenance.3.b" # "No, we must fix it."
+		# Reject the nihilism, take the normal plague instead
+		add_modifier = {
+			modifier = "gnostic_logic_plague"
+			days = 1800
+		}
+	}
+}
+
+# Global Warning Event
+country_event = {
+	id = gnostic_nemesis.2
+	title = "gnostic_nemesis.2.name"
+	desc = "gnostic_nemesis.2.desc"
+	picture = GFX_evt_signal_received
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = "gnostic_nemesis.2.a" # "We must save the data."
+		# Grants a bit of research towards the counter-tech if applicable
+		add_research_option = tech_gnostic_defrag
+	}
+}
